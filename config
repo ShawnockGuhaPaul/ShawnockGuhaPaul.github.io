@@ -1,0 +1,10 @@
+[core]
+	repositoryformatversion = 0
+	filemode = false
+	bare = true
+	ignorecase = true
+[remote "origin"]
+	url = https://github.com/shawnock-paul-enosis/Data-Engineering-Project
+	tagOpt = --no-tags
+	fetch = +refs/*:refs/*
+	mirror = true
