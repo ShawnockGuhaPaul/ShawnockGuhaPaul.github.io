@@ -18,7 +18,6 @@ export type TimelineCategory = 'All' | 'Education' | 'Engineering' | 'Milestone'
 export interface ProfileData {
   name: string;
   role: string;
-  company: string;
   headline: string;
   lead: string;
   location: string;

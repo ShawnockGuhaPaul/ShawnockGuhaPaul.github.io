@@ -1,3 +1,4 @@
+import { useId } from 'react';
 import { Mail, Phone } from 'lucide-react';
 import type { PortfolioData } from '../types/portfolio.ts';
 import { ResilientImage } from './ResilientImage.tsx';
@@ -43,9 +44,22 @@ function FacebookIcon({ className = 'w-4 h-4' }: { className?: string }) {
 }
 
 function InstagramIcon({ className = 'w-4 h-4' }: { className?: string }) {
+  const gradientId = useId();
   return (
-    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" className={className}>
-      <path d="M7.8 2h8.4C19.4 2 22 4.6 22 7.8v8.4a5.8 5.8 0 0 1-5.8 5.8H7.8C4.6 22 2 19.4 2 16.2V7.8A5.8 5.8 0 0 1 7.8 2m-.2 2A3.6 3.6 0 0 0 4 7.6v8.8C4 18.39 5.61 20 7.6 20h8.8a3.6 3.6 0 0 0 3.6-3.6V7.6C20 5.61 18.39 4 16.4 4H7.6m9.65 1.5a1.25 1.25 0 0 1 1.25 1.25A1.25 1.25 0 0 1 17.25 8 1.25 1.25 0 0 1 16 6.75a1.25 1.25 0 0 1 1.25-1.25M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3z" />
+    <svg viewBox="0 0 24 24" aria-hidden="true" className={className}>
+      <defs>
+        <linearGradient id={gradientId} x1="0%" y1="100%" x2="100%" y2="0%">
+          <stop offset="0%" stopColor="#f09433" />
+          <stop offset="25%" stopColor="#e6683c" />
+          <stop offset="50%" stopColor="#dc2743" />
+          <stop offset="75%" stopColor="#cc2366" />
+          <stop offset="100%" stopColor="#bc1888" />
+        </linearGradient>
+      </defs>
+      <path
+        fill={`url(#${gradientId})`}
+        d="M7.8 2h8.4C19.4 2 22 4.6 22 7.8v8.4a5.8 5.8 0 0 1-5.8 5.8H7.8C4.6 22 2 19.4 2 16.2V7.8A5.8 5.8 0 0 1 7.8 2m-.2 2A3.6 3.6 0 0 0 4 7.6v8.8C4 18.39 5.61 20 7.6 20h8.8a3.6 3.6 0 0 0 3.6-3.6V7.6C20 5.61 18.39 4 16.4 4H7.6m9.65 1.5a1.25 1.25 0 0 1 1.25 1.25A1.25 1.25 0 0 1 17.25 8 1.25 1.25 0 0 1 16 6.75a1.25 1.25 0 0 1 1.25-1.25M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3z"
+      />
     </svg>
   );
 }
@@ -85,30 +99,70 @@ export function HomeTab({ data }: HomeTabProps) {
           label: 'GitHub',
           href: `https://github.com/${encodeURIComponent(profile.githubUsername)}`,
           Icon: GitHubIcon,
+          iconClass: 'text-[#6e40c9] dark:text-[#a78bfa]',
+          hoverClass: 'hover:text-[#6e40c9] dark:hover:text-[#c4b5fd]',
         }
       : null,
     isSafeHttpUrl(profile.linkedinUrl)
-      ? { label: 'LinkedIn', href: profile.linkedinUrl, Icon: LinkedInIcon }
+      ? {
+          label: 'LinkedIn',
+          href: profile.linkedinUrl,
+          Icon: LinkedInIcon,
+          iconClass: 'text-[#0A66C2] dark:text-[#58a6ff]',
+          hoverClass: 'hover:text-[#0A66C2] dark:hover:text-[#79b8ff]',
+        }
       : null,
     isSafeHttpUrl(profile.facebookUrl)
-      ? { label: 'Facebook', href: profile.facebookUrl, Icon: FacebookIcon }
+      ? {
+          label: 'Facebook',
+          href: profile.facebookUrl,
+          Icon: FacebookIcon,
+          iconClass: 'text-[#1877F2] dark:text-[#60a5fa]',
+          hoverClass: 'hover:text-[#1877F2] dark:hover:text-[#93c5fd]',
+        }
       : null,
     isSafeHttpUrl(profile.instagramUrl)
-      ? { label: 'Instagram', href: profile.instagramUrl, Icon: InstagramIcon }
+      ? {
+          label: 'Instagram',
+          href: profile.instagramUrl,
+          Icon: InstagramIcon,
+          iconClass: '',
+          hoverClass: 'hover:text-[#d62976] dark:hover:text-[#f472b6]',
+        }
       : null,
     isSafeHttpUrl(profile.xUrl)
-      ? { label: 'X', href: profile.xUrl, Icon: XIcon }
+      ? {
+          label: 'X',
+          href: profile.xUrl,
+          Icon: XIcon,
+          iconClass: 'text-[#0284c7] dark:text-[#38bdf8]',
+          hoverClass: 'hover:text-[#0284c7] dark:hover:text-[#7dd3fc]',
+        }
       : null,
     isSafeHttpUrl(profile.threadsUrl)
-      ? { label: 'Threads', href: profile.threadsUrl, Icon: ThreadsIcon }
+      ? {
+          label: 'Threads',
+          href: profile.threadsUrl,
+          Icon: ThreadsIcon,
+          iconClass: 'text-[#be185d] dark:text-[#f472b6]',
+          hoverClass: 'hover:text-[#be185d] dark:hover:text-[#f9a8d4]',
+        }
       : null,
     isSafeHttpUrl(profile.youtubeUrl)
-      ? { label: 'YouTube', href: profile.youtubeUrl, Icon: YouTubeIcon }
+      ? {
+          label: 'YouTube',
+          href: profile.youtubeUrl,
+          Icon: YouTubeIcon,
+          iconClass: 'text-[#FF0000] dark:text-[#ff4e45]',
+          hoverClass: 'hover:text-[#dc2626] dark:hover:text-[#ff6b63]',
+        }
       : null,
   ].filter(Boolean) as Array<{
     label: string;
     href: string;
     Icon: (props: { className?: string }) => React.JSX.Element;
+    iconClass: string;
+    hoverClass: string;
   }>;
 
   return (
@@ -119,12 +173,12 @@ export function HomeTab({ data }: HomeTabProps) {
       {/* Left side: Big personal portrait */}
       {profile.heroImageUrl && (
         <div className="lg:col-span-5">
-          <div className="w-full max-w-[440px] aspect-square rounded-2xl overflow-hidden border border-zinc-200 bg-white">
+          <div className="w-full max-w-[440px] aspect-square rounded-2xl overflow-hidden border border-zinc-300/80 dark:border-zinc-800 bg-[#f6f7f9] dark:bg-zinc-900">
             <ResilientImage
               src={profile.heroImageUrl}
               alt={`Portrait of ${profile.name}`}
               fallbackTitle={profile.name}
-              className="w-full h-full object-cover object-top"
+              className="w-full h-full object-cover object-top brightness-[0.985] dark:brightness-[0.93] dark:contrast-[1.03] transition-[filter] duration-200"
             />
           </div>
         </div>
@@ -138,21 +192,17 @@ export function HomeTab({ data }: HomeTabProps) {
       >
         <div className="space-y-4">
           {profile.role && (
-            <p className="font-mono text-xs text-blue-600 tracking-wide">
+            <p className="font-mono text-sm sm:text-base font-medium text-blue-700 dark:text-blue-400 tracking-tight">
               {profile.role}
-            </p>
-          )} {profile.role && (
-            <p className="font-mono text-xs text-blue-600 tracking-wide">
-              * {profile.role}
             </p>
           )}
 
-          <h1 className="font-serif text-[clamp(2.25rem,3.9vw,3.35rem)] leading-[1.09] tracking-tight text-zinc-950 max-w-2xl">
+          <h1 className="font-serif text-[clamp(2.25rem,3.9vw,3.35rem)] leading-[1.09] tracking-tight text-zinc-950 dark:text-zinc-50 max-w-2xl">
             {profile.headline || profile.name}
           </h1>
 
           {profile.lead && (
-            <p className="text-base leading-relaxed text-zinc-600 max-w-xl">
+            <p className="text-base leading-relaxed text-zinc-700 dark:text-zinc-300 max-w-xl">
               {profile.lead}
             </p>
           )}
@@ -160,30 +210,31 @@ export function HomeTab({ data }: HomeTabProps) {
 
         {/* Quick career snapshot — clean unboxed typographic metadata */}
         {profile.metrics.length > 0 && (
-          <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5 font-mono text-xs text-zinc-500">
-            {profile.metrics.map((metric, idx) => (
-              <span key={metric.label} className="inline-flex items-center gap-3">
-                {idx > 0 && (
-                  <span aria-hidden="true" className="text-zinc-300">
-                    ·
-                  </span>
-                )}
-                <span className="tabular-nums text-zinc-700">{metric.value}</span>
-              </span>
+          <dl className="space-y-2.5 pt-1">
+            {profile.metrics.map((metric) => (
+              <div
+                key={metric.label}
+                className="grid grid-cols-1 sm:grid-cols-[140px_1fr] gap-0.5 sm:gap-4 items-baseline"
+              >
+                <dt className="text-xs text-zinc-600 dark:text-zinc-400">{metric.label}</dt>
+                <dd className="font-mono text-xs sm:text-[13px] text-zinc-900 dark:text-zinc-200 tabular-nums">
+                  {metric.value}
+                </dd>
+              </div>
             ))}
-          </div>
+          </dl>
         )}
 
         {/* Direct contact & social links with logos */}
-        <div className="pt-5 border-t border-zinc-200 space-y-3.5">
+        <div className="pt-5 border-t border-zinc-300/80 dark:border-zinc-800 space-y-3.5">
           {/* Contact: Phone, WhatsApp, Email */}
-          <div className="flex flex-wrap items-center gap-x-6 gap-y-2 text-sm text-zinc-700">
+          <div className="flex flex-wrap items-center gap-x-6 gap-y-2 text-sm text-zinc-800 dark:text-zinc-300">
             {profile.phone && (
               <a
                 href={phoneHref}
-                className="inline-flex items-center gap-2 hover:text-zinc-950 transition-colors whitespace-nowrap shrink-0 tabular-nums"
+                className="inline-flex items-center gap-2 hover:text-sky-700 dark:hover:text-sky-400 transition-colors whitespace-nowrap shrink-0 tabular-nums"
               >
-                <Phone className="w-4 h-4 text-zinc-500" />
+                <Phone className="w-4 h-4 text-sky-600 dark:text-sky-400" />
                 <span>{profile.phone}</span>
               </a>
             )}
@@ -193,9 +244,9 @@ export function HomeTab({ data }: HomeTabProps) {
                 href={`https://wa.me/${whatsappDigits}`}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 hover:text-emerald-700 transition-colors whitespace-nowrap shrink-0 tabular-nums"
+                className="inline-flex items-center gap-2 hover:text-emerald-700 dark:hover:text-emerald-400 transition-colors whitespace-nowrap shrink-0 tabular-nums"
               >
-                <WhatsAppIcon className="w-4 h-4 text-emerald-600" />
+                <WhatsAppIcon className="w-4 h-4 text-[#16a34a] dark:text-[#25D366]" />
                 <span>WhatsApp</span>
               </a>
             )}
@@ -203,9 +254,9 @@ export function HomeTab({ data }: HomeTabProps) {
             {profile.email && (
               <a
                 href={`mailto:${profile.email}`}
-                className="inline-flex items-center gap-2 hover:text-zinc-950 transition-colors whitespace-nowrap shrink-0"
+                className="inline-flex items-center gap-2 hover:text-red-700 dark:hover:text-red-400 transition-colors whitespace-nowrap shrink-0"
               >
-                <Mail className="w-4 h-4 text-zinc-500" />
+                <Mail className="w-4 h-4 text-[#dc2626] dark:text-[#f87171]" />
                 <span>{profile.email}</span>
               </a>
             )}
@@ -213,17 +264,17 @@ export function HomeTab({ data }: HomeTabProps) {
 
           {/* Social profiles with brand logos */}
           {socialLinks.length > 0 && (
-            <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-xs font-medium text-zinc-600">
-              {socialLinks.map(({ label, href, Icon }) => (
+            <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-xs font-medium text-zinc-700 dark:text-zinc-300">
+              {socialLinks.map(({ label, href, Icon, iconClass, hoverClass }) => (
                 <a
                   key={label}
                   href={href}
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label={label}
-                  className="inline-flex items-center gap-1.5 hover:text-zinc-950 transition-colors whitespace-nowrap shrink-0"
+                  className={`inline-flex items-center gap-1.5 transition-colors whitespace-nowrap shrink-0 ${hoverClass}`}
                 >
-                  <Icon className="w-4 h-4" />
+                  <Icon className={`w-4 h-4 ${iconClass}`} />
                   <span>{label}</span>
                 </a>
               ))}
