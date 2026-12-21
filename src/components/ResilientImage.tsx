@@ -19,12 +19,12 @@ export function ResilientImage({
   if (!src || failed) {
     return (
       <div
-        className={`flex flex-col items-center justify-center bg-zinc-100 text-zinc-500 p-6 text-center ${className}`}
+        className={`flex flex-col items-center justify-center bg-zinc-100 dark:bg-zinc-900 text-zinc-500 dark:text-zinc-400 p-6 text-center ${className}`}
         role="img"
         aria-label={alt}
       >
-        <Code2 className="w-6 h-6 text-zinc-400 mb-2" strokeWidth={1.5} />
-        <span className="font-serif text-base text-zinc-700 max-w-xs">{fallbackTitle}</span>
+        <Code2 className="w-6 h-6 text-blue-600 dark:text-blue-400 mb-2" strokeWidth={1.5} />
+        <span className="font-serif text-base text-zinc-700 dark:text-zinc-300 max-w-xs">{fallbackTitle}</span>
       </div>
     );
   }

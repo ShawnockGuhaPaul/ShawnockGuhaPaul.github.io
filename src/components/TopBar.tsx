@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Menu, X } from 'lucide-react';
+import { Menu, Moon, Sun, X } from 'lucide-react';
 import type { TabId } from '../types/portfolio.ts';
 import { ResilientImage } from './ResilientImage.tsx';
 
@@ -8,6 +8,8 @@ interface TopBarProps {
   avatarUrl: string;
   activeTab: TabId;
   onSelectTab: (tab: TabId) => void;
+  theme: 'light' | 'dark';
+  onToggleTheme: () => void;
 }
 
 const NAV_ITEMS: Array<{ id: TabId; label: string }> = [
@@ -24,8 +26,11 @@ export function TopBar({
   avatarUrl,
   activeTab,
   onSelectTab,
+  theme,
+  onToggleTheme,
 }: TopBarProps) {
   const [mobileOpen, setMobileOpen] = useState(false);
+  const isDark = theme === 'dark';
 
   const handleNav = (id: TabId) => {
     onSelectTab(id);
@@ -34,15 +39,15 @@ export function TopBar({
   };
 
   return (
-    <header className="sticky top-0 z-30 bg-[#fafafa]/92 backdrop-blur-md border-b border-zinc-200">
+    <header className="sticky top-0 z-30 bg-[#e9ebee]/90 dark:bg-zinc-950/90 backdrop-blur-md border-b border-zinc-300/80 dark:border-zinc-800 transition-colors duration-200">
       <div className="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between gap-8">
         {/* Photo avatar left of brand name */}
         <button
           type="button"
           onClick={() => handleNav('home')}
-          className="flex items-center gap-2.5 font-serif text-lg font-semibold tracking-tight text-zinc-950 whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 rounded"
+          className="flex items-center gap-2.5 font-serif text-lg font-semibold tracking-tight text-zinc-950 dark:text-zinc-50 whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 dark:focus-visible:ring-blue-400 rounded"
         >
-          <span className="w-8 h-8 rounded-full overflow-hidden border border-zinc-200 bg-zinc-100 shrink-0">
+          <span className="w-8 h-8 rounded-full overflow-hidden border border-zinc-300/90 dark:border-zinc-700 bg-[#f4f5f7] dark:bg-zinc-900 shrink-0">
             <ResilientImage
               src={avatarUrl}
               alt={`${brandName} photo avatar`}
@@ -65,17 +70,17 @@ export function TopBar({
                 key={item.id}
                 type="button"
                 onClick={() => handleNav(item.id)}
-                className={`relative py-1.5 text-sm font-medium whitespace-nowrap shrink-0 transition-colors duration-150 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 rounded ${
+                className={`relative py-1.5 text-sm font-medium whitespace-nowrap shrink-0 transition-colors duration-150 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-700 dark:focus-visible:ring-blue-400 rounded ${
                   isActive
-                    ? 'text-zinc-950'
-                    : 'text-zinc-600 hover:text-zinc-950'
+                    ? 'text-zinc-950 dark:text-zinc-50'
+                    : 'text-zinc-600 dark:text-zinc-400 hover:text-zinc-950 dark:hover:text-zinc-100'
                 }`}
               >
                 {item.label}
                 {isActive && (
                   <span
                     aria-hidden="true"
-                    className="absolute left-0 right-0 -bottom-[1px] h-[2px] bg-blue-600"
+                    className="absolute left-0 right-0 -bottom-[1px] h-[2px] bg-blue-700 dark:bg-blue-400"
                   />
                 )}
               </button>
@@ -83,23 +88,43 @@ export function TopBar({
           })}
         </nav>
 
-        {/* Mobile menu toggle */}
-        <button
-          type="button"
-          onClick={() => setMobileOpen((prev) => !prev)}
-          aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
-          aria-expanded={mobileOpen}
-          className="lg:hidden p-2 text-zinc-700 hover:text-zinc-950 rounded-lg border border-zinc-200 cursor-pointer"
-        >
-          {mobileOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
-        </button>
+        {/* Theme toggle & mobile menu toggle */}
+        <div className="flex items-center gap-2 shrink-0">
+          <button
+            type="button"
+            onClick={onToggleTheme}
+            aria-label={isDark ? 'Switch to light mode' : 'Switch to dark mode'}
+            title={isDark ? 'Switch to light mode' : 'Switch to dark mode'}
+            className="w-10 h-10 inline-flex items-center justify-center rounded-lg border border-zinc-300/80 dark:border-zinc-800 bg-[#f4f5f7]/80 dark:bg-zinc-900/80 text-zinc-700 dark:text-zinc-200 hover:text-zinc-950 dark:hover:text-white hover:bg-[#f8f9fb] dark:hover:bg-zinc-800 transition-colors duration-150 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-700 dark:focus-visible:ring-blue-400"
+          >
+            {isDark ? (
+              <Sun className="w-[18px] h-[18px] text-amber-400" />
+            ) : (
+              <Moon className="w-[18px] h-[18px] text-indigo-600" />
+            )}
+          </button>
+
+          <button
+            type="button"
+            onClick={() => setMobileOpen((prev) => !prev)}
+            aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
+            aria-expanded={mobileOpen}
+            className="lg:hidden w-10 h-10 inline-flex items-center justify-center rounded-lg border border-zinc-300/80 dark:border-zinc-800 bg-[#f4f5f7]/80 dark:bg-zinc-900/80 hover:bg-[#f8f9fb] dark:hover:bg-zinc-800 transition-colors duration-150 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-700 dark:focus-visible:ring-blue-400"
+          >
+            {mobileOpen ? (
+              <X className="w-5 h-5 text-rose-600 dark:text-rose-400" />
+            ) : (
+              <Menu className="w-5 h-5 text-sky-700 dark:text-sky-400" />
+            )}
+          </button>
+        </div>
       </div>
 
       {/* Mobile / Tablet navigation bar */}
       {mobileOpen && (
         <nav
           aria-label="Mobile Navigation"
-          className="lg:hidden border-t border-zinc-200 bg-white px-6 py-3 flex items-center gap-5 overflow-x-auto"
+          className="lg:hidden border-t border-zinc-300/80 dark:border-zinc-800 bg-[#f2f3f6] dark:bg-zinc-950 px-6 py-3 flex items-center gap-5 overflow-x-auto"
         >
           {NAV_ITEMS.map((item) => {
             const isActive = activeTab === item.id;
@@ -110,8 +135,8 @@ export function TopBar({
                 onClick={() => handleNav(item.id)}
                 className={`py-2 text-sm font-medium whitespace-nowrap shrink-0 border-b-2 transition-colors cursor-pointer ${
                   isActive
-                    ? 'text-zinc-950 border-blue-600'
-                    : 'text-zinc-600 border-transparent hover:text-zinc-950'
+                    ? 'text-zinc-950 dark:text-zinc-50 border-blue-700 dark:border-blue-400'
+                    : 'text-zinc-600 dark:text-zinc-400 border-transparent hover:text-zinc-950 dark:hover:text-zinc-100'
                 }`}
               >
                 {item.label}

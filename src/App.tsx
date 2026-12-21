@@ -25,8 +25,41 @@ function getInitialTab(): TabId {
   return VALID_TABS.includes(hash) ? hash : 'home';
 }
 
+type ThemeMode = 'light' | 'dark';
+
+function getInitialTheme(): ThemeMode {
+  if (typeof window === 'undefined') return 'light';
+  try {
+    const saved = window.localStorage.getItem('theme');
+    if (saved === 'light' || saved === 'dark') return saved;
+  } catch {
+    // Ignore storage access errors and fall back to system preference.
+  }
+  return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+}
+
 export default function App() {
   const [activeTab, setActiveTab] = useState<TabId>(getInitialTab);
+  const [theme, setTheme] = useState<ThemeMode>(getInitialTheme);
+
+  useEffect(() => {
+    document.documentElement.classList.toggle('dark', theme === 'dark');
+  }, [theme]);
+
+  useEffect(() => {
+    const mediaQuery = window.matchMedia('(prefers-color-scheme: dark)');
+    const handleSystemChange = (event: MediaQueryListEvent) => {
+      try {
+        const saved = window.localStorage.getItem('theme');
+        if (saved === 'light' || saved === 'dark') return;
+      } catch {
+        // Ignore storage errors and follow system changes.
+      }
+      setTheme(event.matches ? 'dark' : 'light');
+    };
+    mediaQuery.addEventListener('change', handleSystemChange);
+    return () => mediaQuery.removeEventListener('change', handleSystemChange);
+  }, []);
 
   useEffect(() => {
     const handleHashChange = () => {
@@ -39,6 +72,18 @@ export default function App() {
     return () => window.removeEventListener('hashchange', handleHashChange);
   }, []);
 
+  const handleToggleTheme = () => {
+    setTheme((prev) => {
+      const next: ThemeMode = prev === 'dark' ? 'light' : 'dark';
+      try {
+        window.localStorage.setItem('theme', next);
+      } catch {
+        // Ignore storage errors.
+      }
+      return next;
+    });
+  };
+
   const handleSelectTab = (tab: TabId) => {
     setActiveTab(tab);
     if (window.location.hash !== `#${tab}`) {
@@ -47,12 +92,14 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#fafafa] text-zinc-950">
+    <div className="min-h-screen flex flex-col bg-[#e9ebee] dark:bg-zinc-950 text-zinc-950 dark:text-zinc-100 transition-colors duration-200">
       <TopBar
         brandName={DEFAULT_PORTFOLIO_DATA.profile.name}
         avatarUrl={DEFAULT_PORTFOLIO_DATA.profile.avatarUrl}
         activeTab={activeTab}
         onSelectTab={handleSelectTab}
+        theme={theme}
+        onToggleTheme={handleToggleTheme}
       />
 
       <main className="flex-1 w-full max-w-6xl mx-auto px-6 py-12 sm:py-16">

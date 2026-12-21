@@ -3,12 +3,11 @@ import type { PortfolioData } from '../types/portfolio.ts';
 export const DEFAULT_PORTFOLIO_DATA: PortfolioData = {
   profile: {
     name: 'Shawnock Guha Paul',
-    role: 'Senior Software Engineer',
-    company: 'Enosis Solutions',
+    role: 'Senior Software Engineer · Enosis Solutions',
     headline: 'Building reliable software across systems, desktop, mobile apps, and the web.',
-    lead: 'Software engineer crafting practical, maintainable software—from .NET applications to React web interfaces, data engineering pipelines, and cross-platform Flutter apps.',
+    lead: 'Senior Software Engineer crafting practical, maintainable software—from .NET applications to React web interfaces, cross-platform Flutter apps, and data engineering with data warehousing, Databricks, and BigQuery.',
     location: '',
-    email: 'Shawnock1@gmail.com',
+    email: 'shawnock1@gmail.com',
     phone: '01918339988',
     whatsappNumber: '8801918339988',
     githubUsername: 'ShawnockGuhaPaul',
@@ -24,8 +23,8 @@ export const DEFAULT_PORTFOLIO_DATA: PortfolioData = {
     heroImageUrl: '/assets/aistudio/IMG_2378.JPG_13a1fba4.jpeg',
     metrics: [
       { label: 'Experience', value: 'Jul 2022 – Dec 2026' },
-      { label: 'Core Stack', value: 'C · C# · .NET · Python · Dart · React · TS' },
-      { label: 'Repositories', value: '21 Public' },
+      { label: 'Core Stack', value: 'C · C++ · C# · .NET · Delphi · Python · Dart · React · TS' },
+      { label: 'Data Engineering', value: 'Data Warehousing · Databricks · BigQuery · ETL / ELT · PySpark · Delta Lake · SQL' },
     ],
   },
   about: {
