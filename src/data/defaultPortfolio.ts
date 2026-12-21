@@ -3,7 +3,8 @@ import type { PortfolioData } from '../types/portfolio.ts';
 export const DEFAULT_PORTFOLIO_DATA: PortfolioData = {
   profile: {
     name: 'Shawnock Guha Paul',
-    role: 'Software Engineer',
+    role: 'Senior Software Engineer',
+    company: 'Enosis Solutions',
     headline: 'Building reliable software across systems, desktop, mobile apps, and the web.',
     lead: 'Software engineer crafting practical, maintainable software—from .NET applications to React web interfaces, data engineering pipelines, and cross-platform Flutter apps.',
     location: '',
