@@ -141,6 +141,10 @@ export function HomeTab({ data }: HomeTabProps) {
             <p className="font-mono text-xs text-blue-600 tracking-wide">
               {profile.role}
             </p>
+          )} {profile.role && (
+            <p className="font-mono text-xs text-blue-600 tracking-wide">
+              * {profile.role}
+            </p>
           )}
 
           <h1 className="font-serif text-[clamp(2.25rem,3.9vw,3.35rem)] leading-[1.09] tracking-tight text-zinc-950 max-w-2xl">
