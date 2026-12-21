@@ -22,9 +22,17 @@ export interface ProfileData {
   lead: string;
   location: string;
   email: string;
+  phone: string;
+  whatsappNumber: string;
   githubUsername: string;
   githubRepo: string;
   liveSiteUrl: string;
+  linkedinUrl: string;
+  facebookUrl: string;
+  instagramUrl: string;
+  xUrl: string;
+  threadsUrl: string;
+  youtubeUrl: string;
   avatarUrl: string;
   heroImageUrl: string;
   metrics: Array<{

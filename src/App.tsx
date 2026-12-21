@@ -64,9 +64,7 @@ export default function App() {
             exit={{ opacity: 0, y: -6 }}
             transition={{ duration: 0.16, ease: [0.16, 1, 0.3, 1] }}
           >
-            {activeTab === 'home' && (
-              <HomeTab data={DEFAULT_PORTFOLIO_DATA} onNavigate={handleSelectTab} />
-            )}
+            {activeTab === 'home' && <HomeTab data={DEFAULT_PORTFOLIO_DATA} />}
             {activeTab === 'about' && <AboutTab data={DEFAULT_PORTFOLIO_DATA} />}
             {activeTab === 'education' && <EducationTab data={DEFAULT_PORTFOLIO_DATA} />}
             {activeTab === 'work' && <WorkTab data={DEFAULT_PORTFOLIO_DATA} />}
