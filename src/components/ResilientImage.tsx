@@ -1,0 +1,41 @@
+import { useState } from 'react';
+import { Code2 } from 'lucide-react';
+
+interface ResilientImageProps {
+  src?: string;
+  alt: string;
+  fallbackTitle: string;
+  className?: string;
+}
+
+export function ResilientImage({
+  src,
+  alt,
+  fallbackTitle,
+  className = '',
+}: ResilientImageProps) {
+  const [failed, setFailed] = useState(false);
+
+  if (!src || failed) {
+    return (
+      <div
+        className={`flex flex-col items-center justify-center bg-zinc-100 text-zinc-500 p-6 text-center ${className}`}
+        role="img"
+        aria-label={alt}
+      >
+        <Code2 className="w-6 h-6 text-zinc-400 mb-2" strokeWidth={1.5} />
+        <span className="font-serif text-base text-zinc-700 max-w-xs">{fallbackTitle}</span>
+      </div>
+    );
+  }
+
+  return (
+    <img
+      src={src}
+      alt={alt}
+      referrerPolicy="no-referrer"
+      onError={() => setFailed(true)}
+      className={className}
+    />
+  );
+}

@@ -1,0 +1,6 @@
+{
+  "name": "Shawnock Guha Paul — Personal Website & GitHub Studio",
+  "description": "Personal portfolio website for Shawnock Guha Paul featuring Home, About, Education, Work, and Timeline tabs with live editing and GitHub Pages repository sync.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

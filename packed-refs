@@ -1,7 +1,0 @@
-# pack-refs with: peeled fully-peeled sorted 
-fb671231e241915c07a85465afa5b263f45ef4de refs/heads/develop
-e9c35571c9f95b3598bf0f695e0384dec811d526 refs/heads/feature/bigquery-ui
-73c97fa2d47c00637561299e3f0108c2047fcffc refs/heads/feature/databricks-ui
-0de05c2cf71dbe87eb658247753974511b1e8ac5 refs/heads/feature/local-ui
-2af6573ad68858d42090045d6516733f91da801c refs/heads/main
-1b6cc3e452cdeca436746f0552621ac9533770b1 refs/pull/1/head
